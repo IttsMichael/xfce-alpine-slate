@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-if [ -z "$1" ]; then
+if [ -z "${1:-}" ]; then
     echo -en "Terminal\0icon\x1forg.xfce.terminalemulator\n"
     echo -en "Files (Thunar)\0icon\x1forg.xfce.filemanager\n"
     echo -en "Firefox\0icon\x1ffirefox\n"
@@ -24,29 +24,41 @@ find_bin() {
     return 1
 }
 
+launch_host() {
+    (
+        unset GDK_PIXBUF_MODULE_FILE GIO_EXTRA_MODULES
+        nohup "$@" </dev/null >/dev/null 2>&1 &
+    ) </dev/null >/dev/null 2>&1 &
+}
+
+launch_nix() {
+    nohup "$@" </dev/null >/dev/null 2>&1 &
+}
+
 case "$1" in
     "Terminal")
-        BIN="$(find_bin "$HOME/.nix-profile/bin/xfce4-terminal" xfce4-terminal)" && nohup "$BIN" --disable-server >/dev/null 2>&1 &
+        BIN="$(find_bin "$HOME/.nix-profile/bin/xfce4-terminal" xfce4-terminal)" && launch_nix "$BIN" --disable-server
         ;;
     "Files (Thunar)")
-        nohup thunar >/dev/null 2>&1 &
+        launch_host thunar
         ;;
     "Firefox")
-        BIN="$(find_bin firefox /opt/firefox/firefox)" && nohup "$BIN" >/dev/null 2>&1 &
+        BIN="$(find_bin firefox /opt/firefox/firefox)" && launch_host "$BIN"
         ;;
     "Spotify")
-        BIN="$(find_bin spotify "$HOME/.nix-profile/bin/spotify")" && nohup "$BIN" >/dev/null 2>&1 &
+        BIN="$(find_bin spotify "$HOME/.nix-profile/bin/spotify")" && launch_nix "$BIN"
         ;;
     "Settings")
-        nohup xfce4-settings-manager >/dev/null 2>&1 &
+        launch_host xfce4-settings-manager
         ;;
     "Screenshot")
-        BIN="$(find_bin xfce4-screenshooter "$HOME/.nix-profile/bin/xfce4-screenshooter")" && nohup "$BIN" >/dev/null 2>&1 &
+        BIN="$(find_bin xfce4-screenshooter "$HOME/.nix-profile/bin/xfce4-screenshooter")" && launch_nix "$BIN"
         ;;
     "Home Folder")
-        nohup thunar "$HOME" >/dev/null 2>&1 &
+        launch_host thunar "$HOME"
         ;;
     "Downloads")
-        nohup thunar "$HOME/Downloads" >/dev/null 2>&1 &
+        launch_host thunar "$HOME/Downloads"
         ;;
 esac
+exit 0
