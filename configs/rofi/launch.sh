@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# Toggle rofi cleanly with live system widget stats
-if pkill -x rofi 2>/dev/null; then
+# Toggle rofi cleanly with live system widget stats and slide/fade animation
+if pgrep -x rofi >/dev/null 2>&1; then
+    if command -v python3 >/dev/null 2>&1 && [ -f "$HOME/.config/rofi/animate.py" ]; then
+        python3 "$HOME/.config/rofi/animate.py" close 24 110 >/dev/null 2>&1 || pkill -x rofi
+    else
+        pkill -x rofi 2>/dev/null || true
+    fi
     exit 0
 fi
 
@@ -25,6 +30,15 @@ done
 
 INFO_TEXT="󰥔  ${TIME} · ${DATE}"
 SYS_TEXT="󰑭  RAM   ${RAM}\\n\\n󰋊  Disk  ${DISK}\\n\\n󰻠  Load  ${LOAD}\\n\\n󰔟  Up    ${UPTIME}${BAT_LINE}"
+
+if command -v python3 >/dev/null 2>&1 && [ -f "$HOME/.config/rofi/animate.py" ]; then
+    python3 "$HOME/.config/rofi/animate.py" open 28 160 </dev/null >/dev/null 2>&1 &
+    exec "$ROFI_BIN" -show drun \
+        -theme-str "window { y-offset: -44px; }" \
+        -theme-str "textbox-user { str: \"  ${USER_NAME}\"; }" \
+        -theme-str "textbox-clock { str: \"${INFO_TEXT}\"; }" \
+        -theme-str "textbox-sys { str: \"${SYS_TEXT}\"; }"
+fi
 
 exec "$ROFI_BIN" -show drun \
     -theme-str "textbox-user { str: \"  ${USER_NAME}\"; }" \

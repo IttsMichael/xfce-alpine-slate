@@ -252,7 +252,10 @@ cp "$REPO_DIR/configs/rofi/alpine-slate.rasi" "$HOME/.config/rofi/alpine-slate.r
 cp "$REPO_DIR/configs/rofi/launch.sh" "$HOME/.config/rofi/launch.sh"
 cp "$REPO_DIR/configs/rofi/quick.sh" "$HOME/.config/rofi/quick.sh"
 cp "$REPO_DIR/configs/rofi/power.sh" "$HOME/.config/rofi/power.sh"
-chmod +x "$HOME/.config/rofi/launch.sh" "$HOME/.config/rofi/quick.sh" "$HOME/.config/rofi/power.sh"
+cp "$REPO_DIR/configs/rofi/animate.py" "$HOME/.config/rofi/animate.py"
+chmod +x "$HOME/.config/rofi/launch.sh" "$HOME/.config/rofi/quick.sh" "$HOME/.config/rofi/power.sh" "$HOME/.config/rofi/animate.py"
+mkdir -p "$HOME/.local/share/rofi/themes"
+ln -sfn "$HOME/.config/rofi/alpine-slate.rasi" "$HOME/.local/share/rofi/themes/alpine-slate.rasi"
 
 log "Installing Alpine Slate screen locker wrapper..."
 mkdir -p "$HOME/.local/bin"

@@ -10,6 +10,7 @@ A clean, cohesive cool-slate dark desktop theme for **XFCE 4.20 on Linux From Sc
 - **Rofi Launcher (`alpine-slate`)**: KDE/Windows-style bottom-docked 2-pane launcher toggled with **`Super`**:
   - Fuzzy-sorted app grid (`Apps`), `Quick` launcher (Terminal, Thunar, Firefox, Spotify, Settings, Screenshot, Home, Downloads), `Windows` switcher, and `Power` menu (Lock, Suspend, Log Out, Reboot, Shut Down)
   - Live right-hand **Clock** and **System Specs** (RAM, Disk, Load, Uptime, Battery) widgets
+  - Lightweight Windows/KDE-style slide-up/fade-in and slide-down/fade-out (`Super` toggle) animation via Python 3 + `libX11` (no `picom` required)
 - **Screen Locker (`xsecurelock`)**: Automatically built into `~/.local` against host PAM (no root needed), styled in Alpine Slate via `~/.local/bin/alpine-lock`, and wired to both Rofi's Lock button and `xflock4`.
 - **Terminal (`xfce4-terminal`)**: Slightly translucent dark slate (`#23272f`, 80% opacity), custom muted ANSI palette, clean edge padding, and `JetBrainsMono Nerd Font`.
 - **Panels**: Frosted translucent grey top bar and rounded floating bottom dock (background-only translucency; icons and text stay 100% opaque).

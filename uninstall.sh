@@ -38,9 +38,10 @@ rm -f  "$HOME/.local/share/wallpapers/alpine-mountains.jpg"
 rm -f  "$HOME/.config/gtk-3.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
 rm -f  "$HOME/.config/fontconfig/fonts.conf"
 
-# Remove Adwaita cursor symlinks only if they are symlinks
+# Remove Adwaita cursor symlinks and Rofi theme symlink only if they are symlinks
 [ -L "$HOME/.local/share/icons/Adwaita" ] && rm -f "$HOME/.local/share/icons/Adwaita"
 [ -L "$HOME/.icons/Adwaita" ] && rm -f "$HOME/.icons/Adwaita"
+[ -L "$HOME/.local/share/rofi/themes/alpine-slate.rasi" ] && rm -f "$HOME/.local/share/rofi/themes/alpine-slate.rasi"
 
 if [ "$PURGE_DOWNLOADS" -eq 1 ]; then
     log "Purging downloaded icons, GTK theme, Nerd Font, and xsecurelock..."
