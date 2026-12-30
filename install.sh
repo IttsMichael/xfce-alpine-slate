@@ -61,7 +61,7 @@ do
 done
 
 if command -v xfconf-query >/dev/null 2>&1; then
-    for ch in xsettings xfwm4 xfce4-panel xfce4-terminal xfce4-keyboard-shortcuts xfce4-desktop; do
+    for ch in xsettings xfwm4 xfce4-panel xfce4-terminal xfce4-keyboard-shortcuts xfce4-desktop xfce4-session; do
         xfconf-query -c "$ch" -l -v > "$BACKUP_DIR/xfconf-${ch}.txt" 2>/dev/null || true
     done
 fi
@@ -172,6 +172,48 @@ PYEOF
     else
         log "JetBrainsMono Nerd Font already installed — skipping download."
     fi
+
+    # xsecurelock screen locker (built against host PAM, installed in ~/.local, no root)
+    if ! command -v xsecurelock >/dev/null 2>&1 \
+        && [ ! -x "$HOME/.local/bin/xsecurelock" ] \
+        && ! command -v xfce4-screensaver-command >/dev/null 2>&1 \
+        && ! command -v i3lock >/dev/null 2>&1 \
+        && ! command -v xscreensaver-command >/dev/null 2>&1 \
+        && ! command -v slock >/dev/null 2>&1
+    then
+        if command -v gcc >/dev/null 2>&1 \
+            && command -v make >/dev/null 2>&1 \
+            && command -v pkg-config >/dev/null 2>&1 \
+            && [ -f /usr/include/security/pam_appl.h ]
+        then
+            log "Building xsecurelock v1.9.0 into ~/.local (host PAM, no root)..."
+            PAM_SVC="login"
+            [ -f /etc/pam.d/system-auth ] && PAM_SVC="system-auth"
+            if (
+                curl -fsSL "https://github.com/google/xsecurelock/releases/download/v1.9.0/xsecurelock-1.9.0.tar.gz" -o /tmp/xsecurelock-1.9.0.tar.gz &&
+                rm -rf /tmp/xsecurelock-1.9.0 &&
+                tar -xzf /tmp/xsecurelock-1.9.0.tar.gz -C /tmp &&
+                cd /tmp/xsecurelock-1.9.0 &&
+                ./configure --prefix="$HOME/.local" \
+                            --with-pam-service-name="$PAM_SVC" \
+                            --without-pandoc \
+                            --without-mplayer \
+                            --without-mpv \
+                            --without-xscreensaver &&
+                make -j"$(nproc 2>/dev/null || echo 1)" &&
+                make install
+            ); then
+                log "xsecurelock installed to ~/.local/bin/xsecurelock (PAM service: $PAM_SVC)"
+            else
+                warn "Could not build xsecurelock (missing X11/PAM dev libraries). Install xsecurelock, xfce4-screensaver, or i3lock manually for the Lock button."
+            fi
+            rm -rf /tmp/xsecurelock-1.9.0 /tmp/xsecurelock-1.9.0.tar.gz
+        else
+            warn "No screen locker found and gcc/make/pkg-config/linux-pam headers unavailable — install xsecurelock, xfce4-screensaver, or i3lock for the Lock button."
+        fi
+    else
+        log "Screen locker already installed — skipping xsecurelock build."
+    fi
 fi
 
 # ------------------------------------------------------------------------------
@@ -211,6 +253,11 @@ cp "$REPO_DIR/configs/rofi/launch.sh" "$HOME/.config/rofi/launch.sh"
 cp "$REPO_DIR/configs/rofi/quick.sh" "$HOME/.config/rofi/quick.sh"
 cp "$REPO_DIR/configs/rofi/power.sh" "$HOME/.config/rofi/power.sh"
 chmod +x "$HOME/.config/rofi/launch.sh" "$HOME/.config/rofi/quick.sh" "$HOME/.config/rofi/power.sh"
+
+log "Installing Alpine Slate screen locker wrapper..."
+mkdir -p "$HOME/.local/bin"
+cp "$REPO_DIR/configs/rofi/alpine-lock.sh" "$HOME/.local/bin/alpine-lock"
+chmod +x "$HOME/.local/bin/alpine-lock"
 
 if [ "$SKIP_FASTFETCH" -eq 0 ]; then
     log "Installing Fastfetch config..."
@@ -281,6 +328,11 @@ if command -v xfconf-query >/dev/null 2>&1; then
     # Bind Super_L to toggle Rofi
     xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Super_L -n -t string -s "$HOME/.config/rofi/launch.sh"
     xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Super_L/startup-notify -n -t bool -s false
+
+    # Wire xflock4 to Alpine Slate xsecurelock wrapper if xsecurelock is installed
+    if command -v xsecurelock >/dev/null 2>&1 || [ -x "$HOME/.local/bin/xsecurelock" ]; then
+        xfconf-query -c xfce4-session -p /general/LockCommand -n -t string -s "$HOME/.local/bin/alpine-lock"
+    fi
 
     # Apply wallpaper to all active XFCE desktop properties
     if [ "$SKIP_WALLPAPER" -eq 0 ] && [ -f "$HOME/.local/share/wallpapers/alpine-mountains.jpg" ]; then

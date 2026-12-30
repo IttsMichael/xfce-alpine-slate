@@ -57,8 +57,14 @@ run_privileged() {
 }
 
 do_lock() {
+    if [ -x "$HOME/.local/bin/alpine-lock" ]; then
+        "$HOME/.local/bin/alpine-lock" >/dev/null 2>&1 && return 0
+    fi
     if command -v xflock4 >/dev/null 2>&1 && xflock4 >/dev/null 2>&1; then
         return 0
+    fi
+    if command -v xsecurelock >/dev/null 2>&1; then
+        xsecurelock >/dev/null 2>&1 && return 0
     fi
     if command -v xfce4-screensaver-command >/dev/null 2>&1 && xfce4-screensaver-command -l >/dev/null 2>&1; then
         return 0
@@ -72,7 +78,7 @@ do_lock() {
     if command -v slock >/dev/null 2>&1; then
         slock >/dev/null 2>&1 && return 0
     fi
-    show_msg "No screen locker installed (install xfce4-screensaver or i3lock)."
+    show_msg "No screen locker installed (install xsecurelock, xfce4-screensaver, or i3lock)."
 }
 
 do_logout() {

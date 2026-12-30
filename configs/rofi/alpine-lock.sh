@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+unset GDK_PIXBUF_MODULE_FILE GIO_EXTRA_MODULES
+export XSECURELOCK_AUTH_BACKGROUND_COLOR="#2f343d"
+export XSECURELOCK_AUTH_FOREGROUND_COLOR="#eceff4"
+export XSECURELOCK_AUTH_WARNING_COLOR="#cc6670"
+export XSECURELOCK_BACKGROUND_COLOR="#1e222a"
+export XSECURELOCK_FONT="JetBrainsMono Nerd Font"
+export XSECURELOCK_SHOW_DATETIME=1
+export XSECURELOCK_SHOW_HOSTNAME=0
+export XSECURELOCK_PASSWORD_PROMPT="asterisks"
+export XSECURELOCK_BLANK_TIMEOUT=300
+
+LOCK_BIN="$(command -v xsecurelock || echo "$HOME/.local/bin/xsecurelock")"
+if [ -x "$LOCK_BIN" ]; then
+    exec "$LOCK_BIN"
+fi
+exit 1

@@ -33,6 +33,7 @@ log() { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 log "Removing installed Alpine Slate assets..."
 rm -rf "$HOME/.local/share/themes/ModernDark-Large"
 rm -rf "$HOME/.config/rofi"
+rm -f  "$HOME/.local/bin/alpine-lock"
 rm -f  "$HOME/.local/share/wallpapers/alpine-mountains.jpg"
 rm -f  "$HOME/.config/gtk-3.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
 rm -f  "$HOME/.config/fontconfig/fonts.conf"
@@ -42,10 +43,12 @@ rm -f  "$HOME/.config/fontconfig/fonts.conf"
 [ -L "$HOME/.icons/Adwaita" ] && rm -f "$HOME/.icons/Adwaita"
 
 if [ "$PURGE_DOWNLOADS" -eq 1 ]; then
-    log "Purging downloaded icons, GTK theme, and Nerd Font..."
+    log "Purging downloaded icons, GTK theme, Nerd Font, and xsecurelock..."
     rm -rf "$HOME/.local/share/icons/Papirus" "$HOME/.local/share/icons/Papirus-Dark"
     rm -rf "$HOME/.local/share/themes/adw-gtk3" "$HOME/.local/share/themes/adw-gtk3-dark"
     rm -rf "$HOME/.local/share/fonts/JetBrainsMonoNerdFont"
+    rm -f  "$HOME/.local/bin/xsecurelock"
+    rm -rf "$HOME/.local/libexec/xsecurelock" "$HOME/.local/share/doc/xsecurelock"
     command -v fc-cache >/dev/null 2>&1 && fc-cache -f "$HOME/.local/share/fonts" 2>/dev/null || true
 fi
 
@@ -104,6 +107,9 @@ if [ -d "$LATEST_LINK" ]; then
         xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Super_L -r 2>/dev/null || true
         restore_prop xfce4-keyboard-shortcuts /commands/custom/Super_L string ""
 
+        xfconf-query -c xfce4-session -p /general/LockCommand -r 2>/dev/null || true
+        restore_prop xfce4-session /general/LockCommand string ""
+
         xfconf-query -c xfce4-terminal -p /background-mode -r 2>/dev/null || true
         xfconf-query -c xfce4-terminal -p /background-darkness -r 2>/dev/null || true
         xfconf-query -c xfce4-terminal -p /color-background -r 2>/dev/null || true
@@ -126,6 +132,7 @@ else
         xfconf-query -c xsettings -p /Net/IconThemeName -s "Adwaita" 2>/dev/null || true
         xfconf-query -c xfwm4 -p /general/theme -s "Default" 2>/dev/null || true
         xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Super_L -r 2>/dev/null || true
+        xfconf-query -c xfce4-session -p /general/LockCommand -r 2>/dev/null || true
         xfce4-panel -r 2>/dev/null || true
     fi
 fi
