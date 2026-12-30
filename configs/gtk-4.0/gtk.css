@@ -1,0 +1,230 @@
+/* Cool alpine slate dark mode tuned to alpine-mountains.jpg */
+@define-color window_bg_color #343942;
+@define-color window_fg_color #eceff4;
+@define-color view_bg_color #3b414c;
+@define-color view_fg_color #eceff4;
+@define-color headerbar_bg_color #2f343d;
+@define-color headerbar_fg_color #eceff4;
+@define-color headerbar_border_color #4a515e;
+@define-color headerbar_backdrop_color #383e48;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.28);
+@define-color card_bg_color #404652;
+@define-color card_fg_color #eceff4;
+@define-color card_shade_color rgba(0, 0, 0, 0.22);
+@define-color dialog_bg_color #343942;
+@define-color dialog_fg_color #eceff4;
+@define-color popover_bg_color #3a404b;
+@define-color popover_fg_color #eceff4;
+@define-color sidebar_bg_color #2f343d;
+@define-color sidebar_fg_color #e3e7ee;
+@define-color sidebar_backdrop_color #363c46;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.2);
+@define-color accent_color #8ea3be;
+@define-color accent_bg_color #627690;
+@define-color accent_fg_color #f4f6f9;
+@define-color theme_selected_bg_color #627690;
+@define-color theme_selected_fg_color #f4f6f9;
+@define-color selected_bg_color #627690;
+@define-color selected_fg_color #f4f6f9;
+@define-color shade_color rgba(0, 0, 0, 0.26);
+
+/* Keep panels translucent grey background only, never fading icons/text */
+window.xfce4-panel.background {
+    background-color: rgba(74, 80, 92, 0.58);
+    color: #f0f3f7;
+    border-radius: 14px;
+    border: 1px solid rgba(236, 239, 244, 0.14);
+}
+
+.xfce4-panel.background button {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 12px;
+    margin: 0 4px;
+    padding: 2px 8px;
+}
+
+.xfce4-panel.background button:hover {
+    background-color: rgba(142, 163, 190, 0.30);
+}
+
+.xfce4-panel.background button:checked,
+.xfce4-panel.background button:active {
+    background-color: rgba(142, 163, 190, 0.40);
+}
+
+/* Soften classic GTK3 widgets that read theme colors directly */
+window.background,
+dialog.background {
+    background-color: #343942;
+    color: #eceff4;
+}
+
+/* Clean, single-border popup menus (fixes double/clipped borders on panel Actions menu) */
+.xfce4-panel.background menu,
+window.popup menu,
+menu,
+.menu,
+.context-menu {
+    background-color: #3a404b;
+    color: #eceff4;
+    border: 1px solid #525a69;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 4px 0;
+    margin: 0;
+}
+
+window.popup decoration,
+menu decoration {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+}
+
+.xfce4-panel.background menu menuitem,
+menu menuitem,
+.menu menuitem,
+.context-menu menuitem {
+    background-color: transparent;
+    color: #eceff4;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 6px 12px;
+}
+
+.xfce4-panel.background menu menuitem:hover,
+.xfce4-panel.background menu menuitem:selected,
+menu menuitem:hover,
+menu menuitem:selected,
+.menu menuitem:hover,
+.menu menuitem:selected,
+.context-menu menuitem:hover,
+.context-menu menuitem:selected,
+menuitem:hover,
+menuitem:selected,
+popover modelbutton:hover,
+popover modelbutton:focus,
+modelbutton:hover,
+modelbutton:focus {
+    background-color: #627690;
+    color: #f4f6f9;
+}
+
+/* Global selection highlights for XFCE lists, dialogs, Thunar, entries, buttons */
+*:selected,
+*:selected:focus,
+row:selected,
+row:selected:hover,
+listbox row:selected,
+treeview.view:selected,
+treeview.view:selected:focus,
+iconview:selected,
+iconview:selected:focus,
+.view:selected,
+.view:selected:focus,
+entry selection,
+textview text selection,
+label selection {
+    background-color: #627690;
+    color: #f4f6f9;
+}
+
+window.background button:hover,
+dialog.background button:hover,
+.thunar button:hover {
+    background-color: #4c5666;
+}
+
+window.background button:active,
+window.background button:checked,
+dialog.background button:active,
+dialog.background button:checked,
+.thunar button:active,
+.thunar button:checked {
+    background-color: #627690;
+    color: #f4f6f9;
+}
+
+menu separator,
+.menu separator,
+.context-menu separator {
+    background-color: #4c5360;
+    min-height: 1px;
+    margin: 4px 8px;
+}
+
+treeview.view,
+textview text,
+entry {
+    background-color: #3b414c;
+    color: #eceff4;
+}
+
+entry:focus {
+    border-color: #7b93b0;
+}
+
+/* Terminal text padding so text isn't flush against the edges */
+vte-terminal,
+terminal-window vte-terminal {
+    padding: 4px 7px 6px 7px;
+}
+
+/* Keep Thunar sidebar and toolbar cohesive cool slate */
+.thunar .sidebar {
+    background-color: #2f343d;
+    color: #e3e7ee;
+}
+
+.thunar toolbar {
+    background-color: #2f343d;
+    border-bottom: 1px solid #4a515e;
+}
+
+/* Clean single rounded element for top-right Actions matching tasklist */
+.xfce4-panel .actions button,
+.xfce4-panel #actions-button,
+.xfce4-panel #actions-10 button {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    border-radius: 12px;
+    margin: 0 4px;
+    padding: 2px 10px;
+}
+
+.xfce4-panel .actions button:hover,
+.xfce4-panel #actions-button:hover,
+.xfce4-panel #actions-10 button:hover {
+    background-color: rgba(142, 163, 190, 0.30);
+}
+
+.xfce4-panel .actions button:checked,
+.xfce4-panel .actions button:active,
+.xfce4-panel #actions-button:checked,
+.xfce4-panel #actions-button:active,
+.xfce4-panel #actions-10 button:checked,
+.xfce4-panel #actions-10 button:active {
+    background-color: rgba(142, 163, 190, 0.40);
+}
+
+.xfce4-panel widget,
+.xfce4-panel box,
+.xfce4-panel .background,
+.xfce4-panel #actions-10,
+.xfce4-panel #actions-10 > * {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+}

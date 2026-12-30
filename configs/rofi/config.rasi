@@ -1,0 +1,25 @@
+configuration {
+    modi: "drun,quick:__HOME__/.config/rofi/quick.sh,window,power:__HOME__/.config/rofi/power.sh";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    font: "JetBrainsMono Nerd Font 15";
+    display-drun: "󰀻 Apps";
+    display-quick: "󰓎 Quick";
+    display-window: "󱂬 Windows";
+    display-power: "󰐥 Power";
+    drun-display-format: "{name}";
+    drun-match-fields: "name,generic,exec";
+    sort: true;
+    sorting-method: "fzf";
+    matching: "fuzzy";
+    disable-history: false;
+    hide-scrollbar: true;
+    sidebar-mode: true;
+    terminal: "xfce4-terminal";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+    kb-cancel: "Escape,Super_L,Super_R";
+}
+
+@theme "~/.config/rofi/alpine-slate.rasi"
