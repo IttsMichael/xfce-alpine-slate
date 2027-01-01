@@ -64,6 +64,13 @@ cd xfce-alpine-slate
 ./install.sh --skip-wallpaper   # Keep your existing wallpaper
 ```
 
+### Resizing Window Buttons
+
+```bash
+./resize-buttons.py 75          # 75% size (34×33px buttons)
+./resize-buttons.py 100         # Restore default 100% size (46×44px)
+```
+
 ## Power Menu on LFS
 
 - **Lock**: Built automatically by `./install.sh` (`xsecurelock` v1.9.0 linked against host PAM, zero root needed) and hooked into both Rofi and `xflock4`. Unlock with your normal Linux login password.
