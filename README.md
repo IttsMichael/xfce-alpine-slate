@@ -64,11 +64,14 @@ cd xfce-alpine-slate
 ./install.sh --skip-wallpaper   # Keep your existing wallpaper
 ```
 
-### Resizing Window Buttons
+### Resizing Window Buttons & Rofi
 
 ```bash
-./resize-buttons.py 75          # 75% size (34×33px buttons)
-./resize-buttons.py 100         # Restore default 100% size (46×44px)
+./resize-buttons.py 75          # 75% window buttons (34×33px)
+./resize-buttons.py 100         # Restore default 100% window buttons (46×44px)
+
+./resize-rofi.py 80             # 80% Rofi launcher (950px, 12pt font)
+./resize-rofi.py 100            # Restore default 100% Rofi launcher (1188px, 15pt font)
 ```
 
 ## Power Menu on LFS
